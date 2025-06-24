@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>iDontBook Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3b82f6;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white shadow-xl rounded-2xl p-8 space-y-6">
+        <h1 class="text-2xl font-semibold text-gray-800">🌍 iDontBook Travel Assistant</h1>
+
+        <form method="POST" class="flex items-center space-x-4" autocomplete="off">
+            {% csrf_token %}
+            <input type="text" name="message" placeholder="Where do you want to go?" autocomplete="off"
+                   class="flex-grow px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   required />
+            <button type="submit"
+                    class="px-5 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition">
+                Send
+            </button>
+        </form>
+
+        <div id="loading" class="hidden mt-4 text-blue-600 font-semibold">
+            <span class="spinner"></span> Processing your request...
+        </div>
+
+        {% if user_input and response %}
+        <div class="bg-gray-100 p-4 rounded-xl border border-gray-200 space-y-2">
+            <p><strong>😊 You:</strong> {{ user_input }}</p>
+            <p><strong>🤖 Assistant:</strong> {{ response }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+      const form = document.querySelector('form');
+      const loading = document.getElementById('loading');
+      form.addEventListener('submit', () => {
+        loading.classList.remove('hidden');
+      });
+    </script>
+</body>
+</html>
